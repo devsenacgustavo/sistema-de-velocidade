@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Verificação de Velocidade</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <div class="header">
+        <p class="eyebrow">Avaliação de trânsito</p>
+        <h1>Sistema de Verificação de Velocidade</h1>
+        <p class="subtitle">
+          Informe os dados abaixo para verificar se a velocidade registrada está
+          dentro do limite permitido.
+        </p>
+      </div>
+
+      <form id="formVelocidade" onsubmit="event.preventDefault(); verificarVelocidade();">
+        <label for="permitida">Velocidade Permitida (km/h)</label>
+        <input type="number" id="permitida" min="1" step="1" placeholder="Ex: 80" />
+
+        <label for="condutor">Velocidade do Condutor (km/h)</label>
+        <input type="number" id="condutor" min="1" step="1" placeholder="Ex: 95" />
+
+        <button type="submit">Verificar situação</button>
+      </form>
+
+      <section id="resultadoBox" class="resultado-box" aria-live="polite">
+        <h2 id="resultado">Aguardando dados...</h2>
+        <p id="mensagem">Preencha os campos e clique no botão para analisar a situação.</p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
