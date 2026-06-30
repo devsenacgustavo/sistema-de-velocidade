@@ -1,5 +1,7 @@
 function verificarVelocidade() {
-  const velocidadePermitida = Number(document.getElementById("permitida").value);
+  const velocidadePermitida = Number(
+    document.getElementById("permitida").value,
+  );
   const velocidadeCondutor = Number(document.getElementById("condutor").value);
   const resultado = document.getElementById("resultado");
   const mensagem = document.getElementById("mensagem");
@@ -7,17 +9,24 @@ function verificarVelocidade() {
 
   caixa.className = "resultado-box";
 
-  if (!Number.isFinite(velocidadePermitida) || !Number.isFinite(velocidadeCondutor) || velocidadePermitida <= 0 || velocidadeCondutor <= 0) {
+  if (
+    !Number.isFinite(velocidadePermitida) ||
+    !Number.isFinite(velocidadeCondutor) ||
+    velocidadePermitida <= 0 ||
+    velocidadeCondutor <= 0
+  ) {
     caixa.classList.add("erro");
     resultado.textContent = "⚠️ Dados inválidos";
-    mensagem.textContent = "Informe valores numéricos maiores que zero para continuar.";
+    mensagem.textContent =
+      "Informe valores numéricos maiores que zero para continuar.";
     return;
   }
 
   if (velocidadeCondutor <= velocidadePermitida) {
     caixa.classList.add("sucesso");
     resultado.textContent = "✅ Sem multa";
-    mensagem.textContent = "A velocidade registrada está dentro do limite permitido.";
+    mensagem.textContent =
+      "A velocidade registrada está dentro do limite permitido.";
     return;
   }
 
